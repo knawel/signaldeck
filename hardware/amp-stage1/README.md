@@ -1,6 +1,6 @@
 # M2 — Headphone amplifier, stage 1 (NJM4556A)
 
-**Status:** not started · **Hardware:** P1 → P1 + amp stage 1 · **Record results in:** `docs/build-log.md`, Milestone 2
+**Status:** questions Q1–Q7 answered, waiting for parts · **Hardware:** P1 → P1 + amp stage 1 · **Record results in:** `docs/build-log.md`, Milestone 2
 
 Goal: a working headphone amplifier on the breadboard, fed from the DAC line output, from USB 5 V,
 verified with a multimeter, plus (Part B) power switching and a firmware-controlled mute so it
@@ -266,7 +266,7 @@ a) Supply current, both op-amps, no load: typical and maximum, and the condition
 b) Operating supply voltage range: is a single 5 V (= ±2.5 V) inside it? Yes, it is inside:±2V~±18V
 c) Input bias current, typical (used in Q2 d). Typ=50nA, max = 500nA
 d) Is it stable as a follower (gain 1)? Look for "unity gain stable", a follower example circuit,
-   or the gain/phase graph. If unclear, say so; we'll decide together.
+   or the gain/phase graph. If unclear, say so; we'll decide together. It is likely stable.
 
 
 ---

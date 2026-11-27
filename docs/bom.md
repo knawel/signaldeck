@@ -22,7 +22,7 @@ This BOM is for the **prototype**, not the final production-quality device.
 | Rotary encoder, no push switch | 2 | **Bourns PEC11R-4220F-N0024**: 24 detents / 24 pulses (one full quadrature cycle per click), M7×0.75 bushing 7 mm, 6 mm D shaft 20 mm, nut + washer. One plus a spare; smooth variant dropped | M5; **ordered 2026-11-21** |
 | 3.5 mm TRS panel socket | 1 | **Amphenol ACJS-MV35-3S**: stereo, switched, metal M-series thread + nut, 4 terminals (vertical PCB pins, wired). Also the breadboard socket during M2 | M3; **ordered 2026-11-21** |
 | 6.35 mm TRS panel socket | 1 | **Neutrik NMJ6HC-S**: stereo, 3 switching contacts, solder lugs, rear mount, panel < 4.7 mm, nut included. Datasheet "chassis shape 11.4 mm": measure the hole | M3; **ordered 2026-11-21** |
-| Perfboard | 5-6 | 2.54 mm pitch, double-sided FR4 with plated holes, 5 × 7 cm (amp ~5 × 7 cm); buy locally, far cheaper than Mouser | Recommended |
+| Perfboard | 5-6 | 2.54 mm pitch, double-sided FR4 with plated holes, 5 × 7 cm (amp ~5 × 7 cm); **Ordered** (2026-11-27, locally) | Recommended |
 | Hook-up wire | ~5 m | 24-26 AWG stranded, several colors | Recommended |
 | Shielded audio cable | ~1 m | For analog interconnects | Recommended |
 | Screw terminals | assortment | 2/3-pin | Optional |
@@ -40,7 +40,7 @@ unless noted. **In stock:** 1/4 W resistor kit, including 4.7 Ω, 560 Ω and 820
 | Ref | Item | Qty | Specification / notes |
 |---|---|---:|---|
 | U1 | NJM4556AM (DMP8, SMD, 1.27 mm pitch) | 3 | One plus spares. The DIP-8 NJM4556AD is NRND at Nisshinbo and out of stock; same die and pinout. **Ordered** |
-| | Chip Quik IPC0142, SOP-8 to DIP-8 adapter | 4 | U1 is soldered on, then plugs in as a DIP-8; pin numbers unchanged. One per op-amp type (NJM4556AM, OPA1688, OPA1656, see B3) + a spare. Header pins may not be included: use 2.54 mm headers. **Ordered** |
+| | Proto-Advantage/Chip Quik PA0001C, SOIC-8 to DIP-8 adapter (1.27 mm pitch, 150/200 mil body, 300 mil DIP) | 4 | U1 is soldered on, then plugs in as a DIP-8; pin numbers unchanged. One per op-amp type (NJM4556AM, OPA1688, OPA1656, see B3) + a spare. Header pins may not be included: use 2.54 mm headers. **Ordered** (2026-11-27). The IPC0142 in the M2 order was wrong: it is for a 2.54 mm pitch, 9.5 × 6.62 mm SOP-8 with a 600 mil DIP output, and does not fit these chips |
 | | DIP-8 socket | 2 | Holds the adapter on the perfboard build. **In stock** |
 | R_b | Resistor 100 kΩ | 2 | Input bias to VREF; the DAC's load (Q2). Kit, or the 0.1 % YAGEO from B3 |
 | R_top, R_bot | Resistor 10 kΩ | 2 | VREF divider (Q3) |
@@ -59,8 +59,8 @@ unless noted. **In stock:** 1/4 W resistor kit, including 4.7 Ω, 560 Ω and 820
 | | Dummy loads: Vishay PR01 33 Ω 1 % 1 W, KOA SPR1 82 Ω 5 % 1 W | 10 + 10 | Test loads (steps A3-A7); not in the signal path, so type and 5 % do not matter. **Ordered** |
 | | Same Sky SP-3533-02, 3.5 mm stereo plug | 1 | **Plug-in dummy load**: 33 Ω tip→sleeve and ring→sleeve soldered on; tests amp → C_out → relay → jack. **Ordered** |
 | | 3.5 mm socket on the breadboard | 1 | The ACJS-MV35-3S from B with three short wires, until it moves to the panel |
-| | Cheap headphones | 1 | First listening test (A6), not the DT770 / M40x. **Still to get** (not Mouser) |
-| | Flux (pen or no-clean gel) | 1 | For soldering U1 on the adapter. **Get locally if missing** |
+| | Cheap headphones | 1 | First listening test (A6), not the DT770 / M40x. **Ordered** (2026-11-27, not Mouser) |
+| | Flux (pen or no-clean gel) | 1 | For soldering U1 on the adapter. **Ordered** (2026-11-27) |
 
 **M2 order placed 2026-11-21 at Mouser** (€75.81, free delivery from €75): everything marked
 **Ordered** here and in sections B and B3.
