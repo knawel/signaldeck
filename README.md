@@ -75,6 +75,7 @@ Firmware **0.1.0** on hardware **P1** (breadboard). Rules in [`docs/versioning.m
 │   ├── bom.md           parts
 │   ├── build-log.md     what was built and measured
 │   ├── analog-analysis.md  amplifier/power background
+│   ├── safety.md        hearing/headphone/USB safety, protection to design in
 │   └── enclosure.md     enclosure and front-panel concept
 ├── firmware/
 │   ├── labs/            learning labs 0–8 with labbooks

@@ -104,8 +104,69 @@ Rough readings from the status line:
 
 Work folder: `hardware/amp-stage1/`
 
-**Status:** Not started. Part A: amplifier on the breadboard. Part B: soft-start rail, mute relay,
+**Status:** In progress (Part A: A1–A3 done for the left channel; right channel next, on a second breadboard). Part A: amplifier on the breadboard. Part B: soft-start rail, mute relay,
 `amp_on()`/`amp_off()` sequencing, measured power budget.
+
+### A1 — supply section (2026-11-28)
+
+Built on a 5 × 7 cm perfboard that plugs into the breadboard's shared 5 V / GND rails: FB1 in the
++5 V line, C_bulk 470 µF, VREF divider, C_ref 47 µF. No op-amp yet. U1 (NJM4556AM) is soldered on
+its PA0001C SOIC-8 → DIP-8 adapter, with header pins for the breadboard.
+
+- FB1 (Fastron 06H-102X-00) turned out to be a **4-lead** part: two windings of 1.5 turns on one core
+- Divider resistors measured: R_top 9.84 kΩ, R_bot 9.92 kΩ (1 % parts), ratio 0.502
+- Unpowered checks: V+ ↔ GND climbs to ≈ 19.8 kΩ as the capacitors charge (no short); polarity checked
+
+Measured, USB plugged in first, then the amp supply connected:
+
+| Point | Reading |
+|---|---|
+| V+ → GND | 5.11 V |
+| V+ → VREF | 2.586 V |
+| VREF → GND | 2.609 V |
+| RP2040-Zero 3V3 → GND | 3.328 V |
+
+VREF / (V+ − VREF) = 2.609 / 2.586 = 1.009, which matches R_bot / R_top = 1.008. The two halves add
+up to 5.195 V, not 5.11 V: VBUS moves by tens of mV as the load changes, and the readings were taken
+at different moments. Nothing warm.
+
+### A2 — chip in, no load, no signal (2026-11-29)
+
+U1 on the breadboard across the centre gap, 100 nF + 10 µF soldered on the adapter's pin 8 / pin 4
+pads. Channel A (left) fully built (C_in, R_b 100 kΩ, R_s 4.7 Ω, C_out 1000 µF, R_bleed 560 Ω,
+relay bridged, C_in input left open). Channel B parked: pin 7 → pin 6, pin 5 → VREF via R_b 100 kΩ.
+
+**Fault found:** the pin 4 row (ground point) had no jumper to the GND rail. Symptom: 0.69 V between
+pins 8 and 4 (one diode drop: the chip got its ground through its protection diodes). Fixed with one
+jumper from the pin 4 row to the GND rail. No damage seen.
+
+| Measurement | Reading | Expected |
+|---|---|---|
+| Supply current, whole amp (meter in series in 5 V) | ~9 mA at switch-on, settles at **8.21 mA**, chip cool | ≈ 9 mA typ / 12 mA max (Q7, at ±15 V) + 0.26 mA VREF divider |
+| Pin 8 → pin 4 | 5.22 V | ~5.1 V |
+| VREF | 2.611 V | ≈ V+/2 |
+| Pin 3 (+IN A) | 2.593 V | ≈ VREF (the meter's 10 MΩ loads the 100 kΩ R_b: ≈ −26 mV) |
+| Pin 1 (OUT A) | 2.618 V | ≈ VREF |
+| Pin 7 (OUT B) | 2.619 V | ≈ VREF |
+| L OUT (across R_bleed) | 0.3 mV | ~0 mV |
+
+Both followers work; the outputs sit 7–8 mV above VREF (input offset + bias current × 100 kΩ).
+Idle current: 8.21 − 0.26 (divider) ≈ 7.95 mA for the chip, just under the 9 mA typical: no sign of
+oscillation. (A first reading of 2.33 mA was a measuring mistake, corrected the same day.)
+
+### A3 — 33 Ω dummy load, no signal (2026-11-29)
+
+33 Ω from L OUT to the pin 4 row (ground point). Channel B still parked.
+
+| Measurement | Reading | Expected |
+|---|---|---|
+| Supply current | 8.2 mA, chip cool | unchanged from A2 |
+| DC across 33 Ω | → 0 mV after a few seconds | a few mV at most |
+| Pin 1 → GND | 2.545 V | ≈ VREF (VBUS was lower than in A2) |
+| Pin 1 → VREF | 5.6 mV | within ~10 mV |
+
+Passed. Pin 1 alone moved 73 mV from A2 because VBUS (and VREF with it) was lower; measured
+against VREF the offset is unchanged.
 
 Planned tests (multimeter, dummy loads 33 Ω / 82 Ω, then headphones):
 

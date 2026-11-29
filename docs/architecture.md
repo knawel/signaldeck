@@ -123,6 +123,9 @@ Two stages, same module interface (`decisions.md`, "Amp input / interface"):
 Stage 2 follows TI reference design TIDA-01341. Before its schematic: check the OPA1622 enable-pin
 logic reference (a level shifter may be needed).
 
+Safety: stage 1 is DC-safe by design (C_out); stage 2 is DC-coupled and needs DC protection and a
+firmware volume cap. Open items in [`safety.md`](safety.md).
+
 ## 7. Line output
 
 A separate output for active PC speakers is under consideration (TBD). With firmware volume it

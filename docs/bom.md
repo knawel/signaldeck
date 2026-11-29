@@ -52,7 +52,7 @@ unless noted. **In stock:** 1/4 W resistor kit, including 4.7 Ω, 560 Ω and 820
 | C_ref | Vishay MAL214270479E3, 47 µF 35 V | 10 | Filters VREF (Q3). **Ordered** |
 | C_bulk | Panasonic EEU-FM1H471, 470 µF 50 V | 10 | Bulk capacitor at the amp supply. **Ordered** |
 | | 100 nF ceramic + 10 µF electrolytic | 1 + 1 | Decoupling at U1 pins 8/4. **In stock** |
-| FB1 | Fastron 06H-102X-00, 6-hole ferrite bead | 1 | Keeps HF noise off the amp rail. Chosen over a 10-47 µH inductor: L + 470 µF would resonate at ~1-2 kHz, right where USB's 1 kHz frame noise sits. **Ordered** |
+| FB1 | Fastron 06H-102X-00, 6-hole ferrite bead, 4 leads (2 windings × 1.5 turns) | 1 | Keeps HF noise off the amp rail. Use both windings in series, same direction, in +5 V (not as a common-mode choke). Chosen over a 10-47 µH inductor: L + 470 µF would resonate at ~1-2 kHz, right where USB's 1 kHz frame noise sits. **Ordered** |
 | K1 | Panasonic TQ2-5V (5 V DPDT signal relay) | 3 | Mute relay, coil 178 Ω / 28 mA (Q5); gold-clad contacts. One plus spares. **Ordered** |
 | Q1 | BC547 (or 2N3904) | 1 | GPIO drives the relay coil. **In stock** (transistor kit) |
 | D1 | 1N4148 | 1 | Flyback diode across the coil. **In stock** |

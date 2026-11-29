@@ -23,6 +23,10 @@ parts, so they can run while the M2 parts are in the post and the breadboard is 
 
 Background and numbers: `docs/analog-analysis.md`; design choices: `docs/architecture.md` section 6.
 
+**Safety:** DC-coupled output means a fault puts DC straight into the headphones. Before the
+schematic (phase 3), go through the open items in `docs/safety.md` (DC detector + relay, volume cap,
+PTC fuse, ESD at the jacks).
+
 ---
 
 ## 0. Before you start

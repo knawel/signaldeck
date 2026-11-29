@@ -59,6 +59,16 @@ Mouser order for M2 plus the M3/M5 front-panel parts (BOM sections B, B2, B3 upd
 - Swap-in op-amps OPA1688 / OPA1656 and a few learning parts (24LC256, 74HC595, LEDs)
 - Ordered separately 2026-11-27: PA0001C adapters, cheap headphones, 5 × 7 cm perfboards, flux
 
+## 2026-11-29 — M2 stage 1: supply and left channel working
+
+- Supply section (ferrite, 470 µF, VREF divider, 47 µF) soldered on a perfboard; U1 on its adapter
+  with 100 nF + 10 µF soldered across pins 8/4
+- A1–A3 passed for the left channel: idle current 8.21 mA, outputs within ~6 mV of VREF, DC on a
+  33 Ω load → 0 mV. A missing pin 4 ground jumper was found and fixed (symptom: 0.69 V supply)
+- Results in `docs/build-log.md`; new `docs/safety.md` collects hearing/headphone/USB safety and the
+  protection to design into stage 2 (DC detector + relay, volume cap, PTC fuse, ESD)
+- Next: right channel on a second breadboard, then A4 (DAC signal on dummy loads)
+
 ## Next
 
 Project work is organised as milestones (M2–M6 in `docs/build-log.md`), filed by subsystem; labs 0–8
